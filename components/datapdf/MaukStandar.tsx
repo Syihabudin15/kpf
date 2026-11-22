@@ -33,12 +33,40 @@ const generateMAUK = (record: DataDataPengajuan) => {
     record.DataPembiayaan.plafond,
   );
   const angsuranBulanan = ceiling(parseFloat(angsuran), record.Bank.pembulatan);
+  const angsuranBulananSumdan = ceiling(
+    parseFloat(angsuran_sumdan),
+    record.Bank.pembulatan,
+  );
   const angsuranMaksimal =
     record.DataPembiayaan.gaji_bersih * (record.Bank.by_angsuran / 100);
   const rasio =
     record.DataPembiayaan.gaji_bersih > 0
       ? (angsuranBulanan / record.DataPembiayaan.gaji_bersih) * 100
       : 0;
+
+  const adm =
+    record.DataPembiayaan.plafond *
+    ((record.DataPembiayaan.by_admin + record.DataPembiayaan.by_admin_bank) /
+      100);
+  const asuransi =
+    record.DataPembiayaan.plafond * (record.DataPembiayaan.by_asuransi / 100);
+  const provisi =
+    record.DataPembiayaan.by_provisi < 100
+      ? record.DataPembiayaan.plafond * (record.DataPembiayaan.by_provisi / 100)
+      : record.DataPembiayaan.by_provisi;
+  const biaya =
+    adm +
+    asuransi +
+    provisi +
+    record.DataPembiayaan.by_tatalaksana +
+    record.DataPembiayaan.by_materai +
+    record.DataPembiayaan.by_buka_rekening +
+    record.DataPembiayaan.by_flagging +
+    record.DataPembiayaan.by_epotpen +
+    record.DataPembiayaan.by_mutasi +
+    record.DataPembiayaan.pelunasan +
+    record.DataPembiayaan.blokir * angsuranBulanan;
+  const tb = record.DataPembiayaan.plafond - biaya;
 
   const html = `
   <!doctype html>
@@ -50,13 +78,13 @@ const generateMAUK = (record: DataDataPengajuan) => {
       <style>
         @page {
           size: A4;
-          margin: 15mm;
+          margin: 10mm;
         }
 
         html, body {
           height: 100%;
           font-family: Cambria, Georgia, 'Times New Roman', Times, serif;
-          font-size: 14px;
+          font-size: 12px;
           text-align: justify;
         }
 
@@ -90,9 +118,9 @@ const generateMAUK = (record: DataDataPengajuan) => {
       </style>
     </head>
     <body class="bg-white text-gray-800 leading-relaxed p-4 max-w-200">
-        <p class="text-lg font-bold text-center border-b border-gray-600 pb-4">MEMO CREDIT COMMITTEE</p>
+        <p class="text-lg font-bold text-center border-b border-gray-600 pb-4 mb-2">MEMO CREDIT COMMITTEE</p>
 
-        <div class="page" style="font-size: 11px;">
+        <div style="font-size: 10px;">
             <div class="flex gap-8">
                 <div class="flex-1">
                     <div class="flex gap-4 font-bold text-sm">
@@ -100,52 +128,52 @@ const generateMAUK = (record: DataDataPengajuan) => {
                         <p>Informasi</p>
                     </div>
                     <div class="flex gap-2">
-                        <p class="w-40">Kantor Cabang</p>
+                        <p class="w-44">Kantor Cabang</p>
                         <p class="w-4">:</p>
                         <p class="flex-1">${record.DataPembiayaan.User.UnitCabang.name || ""}</p>
                     </div>
                     <div class="flex gap-2">
-                        <p class="w-40">Nama</p>
+                        <p class="w-44">Nama</p>
                         <p class="w-4">:</p>
                         <p class="flex-1">${record.nama || record.DataPembiayaan.name || ""}</p>
                     </div>
                     <div class="flex gap-2">
-                        <p class="w-40">Nomor Pensiun</p>
+                        <p class="w-44">Nomor Pensiun</p>
                         <p class="w-4">:</p>
                         <p class="flex-1">${record.nopen || record.DataPembiayaan.nopen}</p>
                     </div>
                     <div class="flex gap-2">
-                        <p class="w-40">Tanggal Lahir</p>
+                        <p class="w-44">Tanggal Lahir</p>
                         <p class="w-4">:</p>
                         <p class="flex-1">${record.DataPembiayaan.tanggal_lahir}</p>
                     </div>
                     <div class="flex gap-2">
-                        <p class="w-40">Status Pembiayaan</p>
+                        <p class="w-44">Status Pembiayaan</p>
                         <p class="w-4">:</p>
                         <p class="flex-1">${record.DataPembiayaan.JenisPembiayaan?.name}</p>
                     </div>
                     <div class="flex gap-2">
-                        <p class="w-40">Kantor Bayar Lama</p>
+                        <p class="w-44">Kantor Bayar Lama</p>
                         <p class="w-4">:</p>
                         <p class="flex-1">${record.DataPembiayaan.juru_bayar_asal}</p>
                     </div>
                     <div class="flex gap-2">
-                        <p class="w-40">Kantor Bayar Baru</p>
+                        <p class="w-44">Kantor Bayar Baru</p>
                         <p class="w-4">:</p>
                         <p class="flex-1">${record.DataPembiayaan.juru_bayar_tujuan}</p>
                     </div>
                     <div class="flex gap-2">
-                        <p class="w-40">Take Over ke</p>
+                        <p class="w-44">Take Over ke</p>
                         <p class="w-4">:</p>
                         <p class="flex-1">${record.DataPembiayaan.pembiayaan_sebelumnya}</p>
                     </div>
                     <div class="flex gap-2">
-                        <p class="w-40">Tanggal Take Over</p>
+                        <p class="w-44">Tanggal Take Over</p>
                         <p class="w-4">:</p>
                         <p class="flex-1"></p>
                     </div>
                     <div class="flex gap-2">
-                        <p class="w-40">Sumber Dana</p>
+                        <p class="w-44">Sumber Dana</p>
                         <p class="w-4">:</p>
                         <p class="flex-1">${record.Bank.name}</p>
                     </div>
@@ -286,7 +314,7 @@ const generateMAUK = (record: DataDataPengajuan) => {
                         <p class="flex-1">${record.nama_ibu_kandung}</p>
                     </div>
 
-                    <div class="flex gap-4 mt-4 text-sm">
+                    <div class="flex gap-4 mt-4 text-sm font-bold">
                         <p></p>
                         <p>DATA HUBUNGAN KELUARGA SEBAGAI AHLI WARIS</p>
                     </div>
@@ -347,147 +375,157 @@ const generateMAUK = (record: DataDataPengajuan) => {
                         <p>Informasi Surat Keputusan Pensiun (SKEP)</p>
                     </div>
                     <div class="flex gap-2">
-                        <p class="w-40">Nama</p>
+                        <p class="w-44">Nama</p>
                         <p class="w-4">:</p>
                         <p class="flex-1">${record.nama_skep || ""}</p>
                     </div>
                     <div class="flex gap-2">
-                        <p class="w-40">No. SK</p>
+                        <p class="w-44">No. SK</p>
                         <p class="w-4">:</p>
                         <p class="flex-1">${record.nomor_sk_pensiun || ""}</p>
                     </div>
                     <div class="flex gap-2">
-                        <p class="w-40">Tanggal SK</p>
+                        <p class="w-44">Tanggal SK</p>
                         <p class="w-4">:</p>
                         <p class="flex-1">${record.tanggal_sk_pensiun}</p>
                     </div>
                     <div class="flex gap-2">
-                        <p class="w-40">Instansi</p>
+                        <p class="w-44">Instansi</p>
                         <p class="w-4">:</p>
                         <p class="flex-1">${record.jenis_pensiun}</p>
                     </div>
                     <div class="flex gap-2">
-                        <p class="w-40">No Pensiun</p>
+                        <p class="w-44">No Pensiun</p>
                         <p class="w-4">:</p>
                         <p class="flex-1">${record.nopen}</p>
                     </div>
                     <div class="flex gap-2">
-                        <p class="w-40">Gaji Pensiun</p>
+                        <p class="w-44">Gaji Pensiun</p>
                         <p class="w-4">:</p>
                         <p class="flex-1">Rp. ${IDRFormat(record.DataPembiayaan.gaji_bersih)}</p>
                     </div>
                     
-                    <div class="flex gap-4 font-bold text-sm">
+                    <div class="flex gap-4 font-bold text-sm mt-3">
                         <p>V.</p>
                         <p>Perhitungan dan Usulan Plafond Kredit</p>
                     </div>
                     <p class="font-bold">Permohonan Calon Debitur</p>
                     <div class="flex gap-2">
-                        <p class="w-40">Plafond</p>
+                        <p class="w-44">Plafond</p>
                         <p class="w-4">:</p>
                         <p class="flex-1">Rp. ${IDRFormat(record.DataPembiayaan.plafond)}</p>
                     </div>
                     <div class="flex gap-2">
-                        <p class="w-40">Jangka Waktu</p>
+                        <p class="w-44">Jangka Waktu</p>
                         <p class="w-4">:</p>
                         <p class="flex-1">${record.DataPembiayaan.tenor} Bulan</p>
                     </div>
                     <p class="font-bold">Informasi Keuangan</p>
                     <div class="flex gap-2">
-                        <p class="w-40">Gaji Pensiun</p>
+                        <p class="w-44">Gaji Pensiun</p>
                         <p class="w-4">:</p>
                         <p class="flex-1">Rp. ${IDRFormat(record.DataPembiayaan.gaji_bersih)}</p>
                     </div>
                     <p class="font-bold">Perhitungan Limit Kredit</p>
                     <div class="flex gap-2">
-                        <p class="w-40">DSR Maksimal</p>
+                        <p class="w-44">DSR Maksimal</p>
                         <p class="w-4">:</p>
                         <p class="flex-1">${record.Bank.by_angsuran}%</p>
                     </div>
                     <div class="flex gap-2">
-                        <p class="w-40">Angsuran Maksimal</p>
+                        <p class="w-44">Angsuran Maksimal</p>
                         <p class="w-4">:</p>
                         <p class="flex-1">Rp. ${IDRFormat(angsuranMaksimal)}</p>
                     </div>
                     <div class="flex gap-2">
-                        <p class="w-40">Suku Bunga</p>
+                        <p class="w-44">Suku Bunga</p>
                         <p class="w-4">:</p>
                         <p class="flex-1">${record.DataPembiayaan.mg_bunga}%</p>
                     </div>
                     <div class="flex gap-2">
-                        <p class="w-40">J. Waktu Maksimal</p>
+                        <p class="w-44">J. Waktu Maksimal</p>
                         <p class="w-4">:</p>
                         <p class="flex-1">${record.DataPembiayaan.Produk.max_tenor} Bulan</p>
                     </div>
                     <div class="flex gap-2">
-                        <p class="w-40">Limit Maksimal</p>
+                        <p class="w-44">Limit Maksimal</p>
                         <p class="w-4">:</p>
                         <p class="flex-1">Rp. ${IDRFormat(record.DataPembiayaan.Produk.max_plafon)}</p>
                     </div>
                     <div class="flex gap-2">
-                        <p class="w-40">Limit Kredit Diusulkan</p>
+                        <p class="w-44">Limit Kredit Diusulkan</p>
                         <p class="w-4">:</p>
                         <p class="flex-1">Rp. ${IDRFormat(record.DataPembiayaan.plafond)}</p>
                     </div>
 
-                    <div class="flex gap-4 font-bold text-sm">
+                    <div class="flex gap-4 font-bold text-sm mt-3">
                         <p>VI.</p>
                         <p>Keputusan Kredit</p>
                     </div>
                     <div class="flex gap-2">
-                        <p class="w-40">Plafond</p>
+                        <p class="w-44">Plafond</p>
                         <p class="w-4">:</p>
                         <p class="flex-1">Rp. ${IDRFormat(record.DataPembiayaan.plafond)}</p>
                     </div>
                     <div class="flex gap-2">
-                        <p class="w-40">Jangka Waktu</p>
+                        <p class="w-44">Jangka Waktu</p>
                         <p class="w-4">:</p>
                         <p class="flex-1">${record.DataPembiayaan.Produk.max_tenor} Bulan</p>
                     </div>
                     <div class="flex gap-2">
-                        <p class="w-40">Usia Masuk</p>
+                        <p class="w-44">Usia Masuk</p>
                         <p class="w-4">:</p>
                         <p class="flex-1">${year} Tahun ${month} Bulan ${day} Tahun</p>
                     </div>
                     <div class="flex gap-2">
-                        <p class="w-40">Usia Lunas</p>
+                        <p class="w-44">Usia Lunas</p>
                         <p class="w-4">:</p>
                         <p class="flex-1">${year} Tahun ${month} Bulan ${day} Tahun</p>
                     </div>
                     <div class="flex gap-2">
-                        <p class="w-40">Angsuran</p>
+                        <p class="w-44">Angsuran</p>
                         <p class="w-4">:</p>
                         <p class="flex-1">Rp. ${IDRFormat(angsuranBulanan)}</p>
                     </div>
                     <div class="flex gap-2">
-                        <p class="w-40">Rate Koperasi</p>
+                        <p class="w-44">Rate Koperasi</p>
                         <p class="w-4">:</p>
-                        <p class="flex-1">${record.DataPembiayaan.mg_bunga}%</p>
+                        <p class="flex-1">${record.DataPembiayaan.mg_bunga.toFixed(2)}%</p>
                     </div>
                     <div class="flex gap-2">
-                        <p class="w-40">Rasio</p>
+                        <p class="w-44">Rasio</p>
                         <p class="w-4">:</p>
                         <p class="flex-1">${rasio.toFixed(2)}%</p>
                     </div>
+                    <div class="flex gap-2">
+                        <p class="w-44">Suku Bunga Bank</p>
+                        <p class="w-4">:</p>
+                        <p class="flex-1">${record.DataPembiayaan.margin_bank.toFixed(2)}%</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <p class="w-44">Angsuran Bank</p>
+                        <p class="w-4">:</p>
+                        <p class="flex-1">Rp. ${IDRFormat(angsuranBulananSumdan)}</p>
+                    </div>
 
-                    <p class="font-bold mt-4">Biaya-Biaya</p>
+                    <p class="font-bold mt-3">Biaya-Biaya</p>
                     <div class="flex gap-2">
                         <p class="w-4">a.</p>
                         <p class="w-40">Administrasi</p>
                         <p class="w-4">:</p>
-                        <p class="flex-1">Rp. ${IDRFormat(record.DataPembiayaan.plafond * (record.DataPembiayaan.by_admin / 100))}</p>
+                        <p class="flex-1">Rp. ${IDRFormat(adm)}</p>
                     </div>
                     <div class="flex gap-2">
                         <p class="w-4">b.</p>
                         <p class="w-40">Provisi</p>
                         <p class="w-4">:</p>
-                        <p class="flex-1">Rp. ${IDRFormat(record.DataPembiayaan.plafond * (record.DataPembiayaan.by_provisi / 100))}</p>
+                        <p class="flex-1">Rp. ${IDRFormat(provisi)}</p>
                     </div>
                     <div class="flex gap-2">
                         <p class="w-4">c.</p>
                         <p class="w-40">Premi asuransi</p>
                         <p class="w-4">:</p>
-                        <p class="flex-1">Rp. ${IDRFormat(record.DataPembiayaan.plafond * (record.DataPembiayaan.by_asuransi / 100))}</p>
+                        <p class="flex-1">Rp. ${IDRFormat(asuransi)}</p>
                     </div>
                     <div class="flex gap-2">
                         <p class="w-4">d.</p>
@@ -501,9 +539,106 @@ const generateMAUK = (record: DataDataPengajuan) => {
                         <p class="w-4">:</p>
                         <p class="flex-1">Rp. ${IDRFormat(record.DataPembiayaan.by_buka_rekening)}</p>
                     </div>
+                    <div class="flex gap-2">
+                        <p class="w-4">f.</p>
+                        <p class="w-40">Tatalaksana</p>
+                        <p class="w-4">:</p>
+                        <p class="flex-1">Rp. ${IDRFormat(record.DataPembiayaan.by_tatalaksana)}</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <p class="w-4">g.</p>
+                        <p class="w-40">Materai</p>
+                        <p class="w-4">:</p>
+                        <p class="flex-1">Rp. ${IDRFormat(record.DataPembiayaan.by_materai)}</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <p class="w-4">h.</p>
+                        <p class="w-40">Data Informasi</p>
+                        <p class="w-4">:</p>
+                        <p class="flex-1">Rp. ${IDRFormat(record.DataPembiayaan.by_epotpen + record.DataPembiayaan.by_flagging)}</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <p class="w-4">i.</p>
+                        <p class="w-40">Mutasi</p>
+                        <p class="w-4">:</p>
+                        <p class="flex-1">Rp. ${IDRFormat(record.DataPembiayaan.by_mutasi)}</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <p class="w-4">j.</p>
+                        <p class="w-40">Blokir Angsuran</p>
+                        <p class="w-4">:</p>
+                        <p class="flex-1">${record.DataPembiayaan.blokir}x</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <p class="w-4">k.</p>
+                        <p class="w-40">Angsuran Dimuka</p>
+                        <p class="w-4">:</p>
+                        <p class="flex-1">Rp. ${IDRFormat(record.DataPembiayaan.blokir * angsuranBulanan)}</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <p class="w-4">l.</p>
+                        <p class="w-40">Pelunasan</p>
+                        <p class="w-4">:</p>
+                        <p class="flex-1">Rp. ${IDRFormat(record.DataPembiayaan.pelunasan)}</p>
+                    </div>
+                    <div class="flex gap-2 font-bold">
+                        <p class="w-40">Terima Bersih</p>
+                        <p class="w-4">:</p>
+                        <p class="flex-1">Rp. ${IDRFormat(tb)}</p>
+                    </div>
 
                 </div>
             </div>
+
+            <p class="mt-4">Tanggal : ${moment().format("DD-MM-YYYY")}</p>
+            <div class="flex">
+                <div class="border border-gray-800">
+                    <p class="border border-gray-800-b text-center">Diajukan</p>
+                    <div class="flex">
+                        <div class="w-32 border border-gray-800 text-center">
+                            <div class="h-20"></div>
+                            <div class="h-8 border border-gray-800"></div>
+                            <p>MOC</p>
+                        </div>
+                        <div class="w-32 border border-gray-800 text-center">
+                            <div class="h-20"></div>
+                            <div class="h-8 border border-gray-800"></div>
+                            <p>SPV</p>
+                        </div>
+                        <div class="w-32 border border-gray-800 text-center">
+                            <div class="h-20"></div>
+                            <div class="h-8 border border-gray-800"></div>
+                            <p>Kadiv Bisnis</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="border border-gray-800">
+                    <p class="border border-gray-800-b text-center">Approval</p>
+                    <div class="flex">
+                        <div class="w-32 border border-gray-800 text-center">
+                            <div class="h-20"></div>
+                            <div class="h-8 border border-gray-800"></div>
+                            <p>Analis Kredit</p>
+                        </div>
+                        <div class="w-32 border border-gray-800 text-center">
+                            <div class="h-20"></div>
+                            <div class="h-8 border border-gray-800"></div>
+                            <p>Operasional</p>
+                        </div>
+                        <div class="w-32 border border-gray-800 text-center">
+                            <div class="h-20"></div>
+                            <div class="h-8 border border-gray-800"></div>
+                            <p>Kadiv Operasional</p>
+                        </div>
+                        <div class="w-32 border border-gray-800 text-center">
+                            <div class="h-20"></div>
+                            <div class="h-8 border border-gray-800"></div>
+                            <p>Direktur</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </div>
 
     </body>

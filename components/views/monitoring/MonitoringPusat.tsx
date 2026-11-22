@@ -6,6 +6,7 @@ import {
   FolderFilled,
   FormOutlined,
   LoadingOutlined,
+  PrinterOutlined,
 } from "@ant-design/icons";
 import {
   Input,
@@ -34,6 +35,7 @@ import {
 import { Bank, Refferal, User } from "@prisma/client";
 import CetakDataPengajuan from "@/components/utils/CetakDataPengajuan";
 import { IDRFormat } from "@/components/Utils";
+import { printMAUKStandar } from "@/components/datapdf/MaukStandar";
 const { Paragraph } = Typography;
 const { RangePicker } = DatePicker;
 
@@ -829,7 +831,7 @@ export default function MonitoringPusat({ role }: { role: string }) {
           className: "example-class-in-td bg-green-500 text-white",
         };
       },
-      width: 120,
+      width: 150,
       render(value, record, index) {
         return (
           <div className="flex justify-center gap-1" key={record.id}>
@@ -871,6 +873,11 @@ export default function MonitoringPusat({ role }: { role: string }) {
                 opacity: record.status_pencairan === "TRANSFER" ? 0.5 : 1,
               }}
               icon={<DeleteOutlined />}
+            ></Button>
+            <Button
+              onClick={() => printMAUKStandar(record)}
+              size="small"
+              icon={<PrinterOutlined />}
             ></Button>
           </div>
         );
