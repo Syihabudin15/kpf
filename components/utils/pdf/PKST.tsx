@@ -138,7 +138,7 @@ export default function PKST({ data }: { data: DataDataPengajuan }) {
         syarat-syarat sebagai berikut :{" "}
       </Text>
 
-      <View style={{ marginTop: 10, marginBottom: 10 }}>
+      <View style={{ marginTop: 5, marginBottom: 5 }}>
         <Text style={{ fontWeight: "bold", textAlign: "center" }}>PASAL 1</Text>
         <Text
           style={{ marginBottom: 5, fontWeight: "bold", textAlign: "center" }}
