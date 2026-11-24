@@ -14,6 +14,10 @@ const SIBprDassa = dynamic(() => import("@/components/views/dataPdf/SIBprDs"), {
   ssr: false,
   loading: () => <LoadingOutlined />,
 });
+const SIBprST = dynamic(() => import("@/components/views/dataPdf/SIBprST"), {
+  ssr: false,
+  loading: () => <LoadingOutlined />,
+});
 const SIBprCar = dynamic(() => import("@/components/views/dataPdf/SIBprCAR"), {
   ssr: false,
   loading: () => <LoadingOutlined />,
@@ -49,6 +53,7 @@ export default function CetakSI({ data }: { data: DataDataPencairan }) {
       {["BPR DASSA", "BPR NBP 12", "BPR ST"].includes(data.Bank.kode || "") && (
         <SIBprDassa data={data} />
       )}
+      {["BPR ST"].includes(data.Bank.kode || "") && <SIBprST data={data} />}
       {data.Bank.kode === "BPR MAB" && <SIBprBBS data={data} />}
       {data.Bank.kode === "BPR BDS" && <SIBprBds data={data} />}
       {data.Bank.kode === "BPR HM" && <SIBprHM data={data} />}

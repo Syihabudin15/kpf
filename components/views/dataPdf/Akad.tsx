@@ -24,8 +24,9 @@ import PKHM from "@/components/utils/pdf/PKHM";
 import PKHasamitra from "@/components/utils/pdf/PKHasamitra";
 import PKHasamitra2 from "@/components/utils/pdf/PKHasamitra2";
 import PKSaga from "@/components/utils/pdf/PKSaga";
-import PKHasamitra3 from "@/components/utils/pdf/PKHasamitra3";
+import PKHasamitra3 from "@/components/utils/pdf/PKST";
 import JadwalAngsuranSaga from "@/components/utils/pdf/JadwalAngsuranSaga";
+import PKST from "@/components/utils/pdf/PKST";
 
 export default function Akad({
   data,
@@ -95,6 +96,7 @@ export default function Akad({
           {data.Bank.kode === "BPR HASAMITRA" && <PKHasamitra data={data} />}
           {data.Bank.kode === "BPR HASAMITRA" && <PKHasamitra2 data={data} />}
           {data.Bank.kode === "BPR SAGA" && <PKSaga data={data} />}
+          {data.Bank.kode === "BPR ST" && <PKST data={data} />}
         </Document>
       </PDFViewer>
     </div>

@@ -150,7 +150,7 @@ const generateMAUK = (record: DataDataPengajuan) => {
                     <div class="flex gap-2">
                         <p class="w-44">Status Pembiayaan</p>
                         <p class="w-4">:</p>
-                        <p class="flex-1">${record.DataPembiayaan.JenisPembiayaan?.name}</p>
+                        <p class="flex-1">Disetujui</p>
                     </div>
                     <div class="flex gap-2">
                         <p class="w-44">Kantor Bayar Lama</p>
@@ -204,7 +204,7 @@ const generateMAUK = (record: DataDataPengajuan) => {
                         <p class="w-4">4.</p>
                         <p class="w-40">Status Pembiayaan</p>
                         <p class="w-4">:</p>
-                        <p class="flex-1">${record.DataPembiayaan.JenisPembiayaan?.name} Bulan</p>
+                        <p class="flex-1">Disetujui</p>
                     </div>
 
                     <div class="flex gap-4 font-bold mt-4 text-sm">
@@ -299,13 +299,13 @@ const generateMAUK = (record: DataDataPengajuan) => {
                         <p class="w-4">15.</p>
                         <p class="w-40">Status Tempat Tinggal</p>
                         <p class="w-4">:</p>
-                        <p class="flex-1">${record.status_rumah}</p>
+                        <p class="flex-1">${record.status_rumah?.replace("_", " ")}</p>
                     </div>
                     <div class="flex gap-2">
                         <p class="w-4">16.</p>
                         <p class="w-40">Lama Menetap/Tinggal</p>
                         <p class="w-4">:</p>
-                        <p class="flex-1">${record.menempati_tahun}</p>
+                        <p class="flex-1">${record.menempati_tahun ? new Date().getFullYear() - parseInt(record.menempati_tahun || "0") : ""}</p>
                     </div>
                     <div class="flex gap-2">
                         <p class="w-4">17.</p>
@@ -387,7 +387,7 @@ const generateMAUK = (record: DataDataPengajuan) => {
                     <div class="flex gap-2">
                         <p class="w-44">Tanggal SK</p>
                         <p class="w-4">:</p>
-                        <p class="flex-1">${record.tanggal_sk_pensiun}</p>
+                        <p class="flex-1">${moment(record.tanggal_sk_pensiun, "YYYY-MM-DD").format("DD-MM-YYYY")}</p>
                     </div>
                     <div class="flex gap-2">
                         <p class="w-44">Instansi</p>
@@ -480,7 +480,7 @@ const generateMAUK = (record: DataDataPengajuan) => {
                     <div class="flex gap-2">
                         <p class="w-44">Usia Lunas</p>
                         <p class="w-4">:</p>
-                        <p class="flex-1">${year} Tahun ${month} Bulan ${day} Tahun</p>
+                        <p class="flex-1">${lunas.tahun} Tahun ${lunas.bulan} Bulan ${lunas.hari} Tahun</p>
                     </div>
                     <div class="flex gap-2">
                         <p class="w-44">Angsuran</p>
