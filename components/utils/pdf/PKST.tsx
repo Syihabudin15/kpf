@@ -189,10 +189,10 @@ export default function PKST({ data }: { data: DataDataPengajuan }) {
               flex: 1,
               display: "flex",
               flexDirection: "column",
-              gap: 2,
+              gap: 1,
             }}
           >
-            <Text style={{ flex: 1 }}>
+            <Text>
               Rp. {IDRFormat(angs)},-/bulan(bayar sesuai tanggal akad kredit)
               Rincian :
             </Text>
