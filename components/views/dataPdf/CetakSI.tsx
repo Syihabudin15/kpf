@@ -50,10 +50,9 @@ export default function CetakSI({ data }: { data: DataDataPencairan }) {
       )}
       {data.Bank.kode === "BPR BBS" && <SIBprBBS data={data} />}
       {data.Bank.kode === "BPR BBTM" && <SIBprDassa data={data} />}
-      {["BPR DASSA", "BPR NBP 12", "BPR ST"].includes(data.Bank.kode || "") && (
+      {["BPR DASSA", "BPR NBP 12"].includes(data.Bank.kode || "") && (
         <SIBprDassa data={data} />
       )}
-      {["BPR ST"].includes(data.Bank.kode || "") && <SIBprST data={data} />}
       {data.Bank.kode === "BPR MAB" && <SIBprBBS data={data} />}
       {data.Bank.kode === "BPR BDS" && <SIBprBds data={data} />}
       {data.Bank.kode === "BPR HM" && <SIBprHM data={data} />}
@@ -70,6 +69,7 @@ export default function CetakSI({ data }: { data: DataDataPencairan }) {
         <SIBprNbp28 data={data} />
       )}
       {data.Bank.kode === "BPR NBP 27" && <SIBprNbp27 data={data} />}
+      {data.Bank.kode === "BPR ST" && <SIBprST data={data} />}
     </>
   );
 }

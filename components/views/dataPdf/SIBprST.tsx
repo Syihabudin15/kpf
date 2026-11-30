@@ -477,7 +477,7 @@ export default function SIBprST({ data }: { data: DataDataPencairan }) {
                   }}
                 >
                   <Text>Cash Collateral</Text>
-                  <Text>Angsuran (Rp)</Text>
+                  <Text>(Rp)</Text>
                 </View>
                 <View
                   style={{
